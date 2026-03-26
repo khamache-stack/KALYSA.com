@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kalysa — Le futur du bien-être en entreprise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<style>
+/* =====================================================
+   VARIABLES
+   ===================================================== */
+:root {
+  --forest:    #1a2e1a;
+  --forest-2:  #243324;
+  --forest-3:  #2e3f2e;
+  --leaf:      #3d6b3d;
+  --sage:      #6b9e6b;
+  --mint:      #a8c9a8;
+  --cream:     #f7f4ee;
+  --white:     #ffffff;
+  --rose:      #d4a0a0;
+  --rose-light:#f0dada;
+  --gold:      #c9a96e;
+  --text-dark: #1a2e1a;
+  --text-mid:  #4a6b4a;
+  --text-light:#8aaa8a;
+  --radius:    12px;
+  --radius-lg: 24px;
+  --shadow:    0 4px 32px rgba(26,46,26,0.15);
+  --shadow-lg: 0 16px 64px rgba(26,46,26,0.25);
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body:    'Outfit', sans-serif;
+  --transition:   0.35s cubic-bezier(0.4,0,0.2,1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+
+/* =====================================================
+   UTILITAIRES
+   ===================================================== */
+.container { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 32px; border-radius: 100px;
+  font-family: var(--font-body); font-size: 0.9rem; font-weight: 600;
+  cursor: pointer; border: none; transition: var(--transition); letter-spacing: 0.03em;
+}
+.btn-dark {
+  background: var(--forest); color: var(--cream);
+}
+.btn-dark:hover { background: var(--forest-3); transform: translateY(-2px); box-shadow: var(--shadow); }
+
+.btn-outline {
+  background: transparent; color: var(--forest);
+  border: 1.5px solid var(--forest);
+}
+.btn-outline:hover { background: var(--forest); color: var(--cream); }
+
+.btn-cream {
+  background: var(--cream); color: var(--forest);
+}
+.btn-cream:hover { background: var(--white); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+
+.tag {
+  display: inline-block; font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 6px 16px; border-radius: 100px;
+  background: rgba(107,158,107,0.15); color: var(--leaf);
+  border: 1px solid rgba(107,158,107,0.3); margin-bottom: 20px;
+}
+.tag-light {
+  background: rgba(247,244,238,0.15); color: var(--mint);
+  border-color: rgba(168,201,168,0.25);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+  font-weight: 700; line-height: 1.1; margin-bottom: 16px;
+}
+.section-sub {
+  font-size: 1.05rem; color: var(--text-mid);
+  max-width: 560px; margin-bottom: 56px; line-height: 1.75;
+}
+
+/* =====================================================
+   HEADER
+   ===================================================== */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  transition: var(--transition);
+}
+.header.scrolled {
+  background: rgba(26,46,26,0.96);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(168,201,168,0.1);
+}
+.nav {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--font-display); font-size: 1.6rem; font-weight: 700;
+  color: var(--cream);
+}
+.nav-logo-leaf {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--sage), var(--mint));
+  border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.nav-logo-leaf::after {
+  content: ''; width: 14px; height: 14px;
+  background: var(--forest); border-radius: 50%;
+  transform: rotate(45deg);
+}
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a {
+  font-size: 0.88rem; font-weight: 500; color: rgba(247,244,238,0.7);
+  transition: color var(--transition);
+}
+.nav-links a:hover { color: var(--cream); }
+.nav-cta { display: flex; gap: 12px; align-items: center; }
+.nav-burger { display: none; background: none; border: none; color: var(--cream); font-size: 1.4rem; cursor: pointer; }
+.nav-mobile { display: none; flex-direction: column; background: var(--forest); padding: 16px 28px 24px; gap: 16px; border-top: 1px solid rgba(255,255,255,0.08); }
+.nav-mobile.open { display: flex; }
+.nav-mobile a { color: rgba(247,244,238,0.8); font-size: 1rem; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+
+/* =====================================================
+   HERO
+   ===================================================== */
+.hero {
+  min-height: 100vh; background: var(--forest);
+  position: relative; display: flex; align-items: center;
+  padding-top: 72px; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; pointer-events: none;
+}
+.hero-circle-1 {
+  position: absolute; top: -20%; right: -10%;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(107,158,107,0.12) 0%, transparent 65%);
+  border-radius: 50%;
+}
+.hero-circle-2 {
+  position: absolute; bottom: -20%; left: -10%;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(212,160,160,0.08) 0%, transparent 65%);
+  border-radius: 50%;
+}
+.hero-grid-lines {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(168,201,168,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168,201,168,0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.hero-inner {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+  padding: 80px 0;
+}
+
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 28px;
+}
+.hero-eyebrow-dot {
+  width: 8px; height: 8px;
+  background: var(--sage); border-radius: 50%;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%,100% { box-shadow: 0 0 0 0 rgba(107,158,107,0.6); }
+  50% { box-shadow: 0 0 0 8px rgba(107,158,107,0); }
+}
+.hero-eyebrow span {
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--sage);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5.5vw, 5rem);
+  font-weight: 700; line-height: 1.06;
+  color: var(--cream); margin-bottom: 28px;
+}
+.hero-title em {
+  font-style: italic; color: var(--mint);
+}
+
+.hero-desc {
+  font-size: 1.1rem; color: rgba(247,244,238,0.65);
+  max-width: 460px; line-height: 1.8; margin-bottom: 44px;
+}
+
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 56px; }
+
+.hero-stats {
+  display: flex; gap: 40px; padding-top: 32px;
+  border-top: 1px solid rgba(168,201,168,0.15);
+}
+.hero-stat-num {
+  font-family: var(--font-display); font-size: 2rem;
+  font-weight: 700; color: var(--cream);
+}
+.hero-stat-label { font-size: 0.78rem; color: var(--text-light); margin-top: 2px; }
+
+/* Hero card right side */
+.hero-visual {
+  position: relative;
+}
+.hero-card-main {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(168,201,168,0.15);
+  border-radius: var(--radius-lg); padding: 32px;
+  backdrop-filter: blur(12px);
+}
+.hero-card-header {
+  display: flex; align-items: center; gap: 14px; margin-bottom: 28px;
+}
+.hero-card-avatar {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--sage), var(--mint));
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; color: var(--forest); font-size: 1.1rem;
+}
+.hero-card-name { font-weight: 600; color: var(--cream); font-size: 0.95rem; }
+.hero-card-role { font-size: 0.78rem; color: var(--text-light); }
+.hero-card-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sage); margin-bottom: 16px; }
+.hero-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+.hero-metric {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(168,201,168,0.1);
+  border-radius: var(--radius); padding: 16px 14px;
+}
+.hero-metric-val {
+  font-family: var(--font-display); font-size: 1.5rem;
+  font-weight: 700; color: var(--cream); margin-bottom: 2px;
+}
+.hero-metric-val.up { color: var(--sage); }
+.hero-metric-val.down { color: var(--rose); }
+.hero-metric-label { font-size: 0.72rem; color: var(--text-light); }
+
+.hero-alert {
+  background: rgba(212,160,160,0.08); border: 1px solid rgba(212,160,160,0.2);
+  border-radius: var(--radius); padding: 14px 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.hero-alert-dot { width: 8px; height: 8px; background: var(--rose); border-radius: 50%; flex-shrink: 0; }
+.hero-alert-text { font-size: 0.8rem; color: var(--rose-light); }
+.hero-alert-action {
+  margin-left: auto; font-size: 0.72rem; font-weight: 600;
+  color: var(--rose); white-space: nowrap; cursor: pointer;
+  padding: 4px 10px; border: 1px solid rgba(212,160,160,0.3); border-radius: 100px;
+}
+
+/* Floating badge */
+.hero-badge {
+  position: absolute; top: -20px; right: -20px;
+  background: var(--gold); color: var(--forest);
+  border-radius: 100px; padding: 10px 18px;
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em;
+  box-shadow: 0 8px 24px rgba(201,169,110,0.4);
+  animation: float-badge 3s ease-in-out infinite;
+}
+@keyframes float-badge {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* =====================================================
+   PROBLÈME
+   ===================================================== */
+.problem { padding: 120px 0; background: var(--cream); }
+.problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.problem-stats { display: flex; flex-direction: column; gap: 24px; }
+.problem-stat-card {
+  background: var(--white); border-radius: var(--radius-lg);
+  padding: 28px 32px; border: 1px solid rgba(26,46,26,0.07);
+  box-shadow: var(--shadow); transition: var(--transition);
+  display: flex; align-items: center; gap: 24px;
+}
+.problem-stat-card:hover { transform: translateX(8px); box-shadow: var(--shadow-lg); }
+.problem-stat-icon {
+  width: 56px; height: 56px; min-width: 56px;
+  background: var(--forest); border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; color: var(--mint);
+}
+.problem-stat-num {
+  font-family: var(--font-display); font-size: 2rem;
+  font-weight: 700; color: var(--forest);
+}
+.problem-stat-desc { font-size: 0.85rem; color: var(--text-mid); margin-top: 3px; line-height: 1.5; }
+
+.problem-points { display: flex; flex-direction: column; gap: 32px; }
+.problem-point { display: flex; gap: 20px; }
+.problem-point-num {
+  font-family: var(--font-display); font-size: 3rem; font-weight: 700;
+  color: rgba(26,46,26,0.1); line-height: 1; flex-shrink: 0; width: 48px;
+}
+.problem-point-title { font-weight: 600; font-size: 1rem; margin-bottom: 6px; }
+.problem-point-text { font-size: 0.88rem; color: var(--text-mid); line-height: 1.65; }
+
+/* =====================================================
+   SOLUTION
+   ===================================================== */
+.solution { padding: 120px 0; background: var(--forest); }
+.solution-header { text-align: center; margin-bottom: 72px; }
+.solution-header .section-title { color: var(--cream); }
+.solution-header .section-sub { color: rgba(247,244,238,0.6); margin: 0 auto 0; }
+
+.solution-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.solution-step {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(168,201,168,0.12);
+  border-radius: var(--radius-lg); padding: 36px 28px;
+  transition: var(--transition); position: relative; overflow: hidden;
+}
+.solution-step::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--sage), var(--mint));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform var(--transition);
+}
+.solution-step:hover { background: rgba(255,255,255,0.07); transform: translateY(-4px); }
+.solution-step:hover::before { transform: scaleX(1); }
+
+.solution-step-num {
+  font-family: var(--font-display); font-size: 4rem; font-weight: 700;
+  color: rgba(168,201,168,0.12); line-height: 1; margin-bottom: 20px;
+}
+.solution-step-icon {
+  width: 52px; height: 52px; background: rgba(107,158,107,0.15);
+  border: 1px solid rgba(107,158,107,0.25); border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; color: var(--sage); margin-bottom: 20px;
+}
+.solution-step-title {
+  font-family: var(--font-display); font-size: 1.5rem; font-weight: 600;
+  color: var(--cream); margin-bottom: 12px;
+}
+.solution-step-desc { font-size: 0.875rem; color: rgba(247,244,238,0.55); line-height: 1.75; }
+.solution-step-items { list-style: none; margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+.solution-step-items li {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 0.82rem; color: rgba(247,244,238,0.6);
+}
+.solution-step-items li::before {
+  content: ''; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--sage); flex-shrink: 0; margin-top: 7px;
+}
+
+/* =====================================================
+   FONCTIONNALITÉS
+   ===================================================== */
+.features { padding: 120px 0; background: var(--cream); }
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.feature-card {
+  background: var(--white); border-radius: var(--radius-lg);
+  padding: 32px 28px; border: 1px solid rgba(26,46,26,0.07);
+  transition: var(--transition); cursor: default;
+}
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(107,158,107,0.3);
+}
+.feature-card-icon {
+  width: 52px; height: 52px; border-radius: var(--radius);
+  background: var(--forest); display: flex; align-items: center;
+  justify-content: center; font-size: 1.2rem; color: var(--mint);
+  margin-bottom: 20px;
+}
+.feature-card-title { font-weight: 600; font-size: 1rem; margin-bottom: 10px; }
+.feature-card-desc { font-size: 0.85rem; color: var(--text-mid); line-height: 1.65; }
+.feature-tag {
+  display: inline-block; margin-top: 16px; font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 12px;
+  border-radius: 100px; background: rgba(107,158,107,0.1);
+  color: var(--leaf); border: 1px solid rgba(107,158,107,0.2);
+}
+
+/* =====================================================
+   ROI
+   ===================================================== */
+.roi { padding: 120px 0; background: var(--forest-2); }
+.roi-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.roi-content .section-title { color: var(--cream); }
+.roi-content .section-sub { color: rgba(247,244,238,0.55); }
+
+.roi-table {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(168,201,168,0.12);
+  border-radius: var(--radius-lg); overflow: hidden;
+}
+.roi-table-header {
+  display: grid; grid-template-columns: 1fr 1fr;
+  background: rgba(255,255,255,0.06); padding: 0;
+}
+.roi-table-header-cell {
+  padding: 14px 20px; font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+.roi-table-header-cell.bad { color: var(--rose); }
+.roi-table-header-cell.good { color: var(--sage); }
+.roi-table-divider { height: 1px; background: rgba(168,201,168,0.08); }
+.roi-row {
+  display: grid; grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid rgba(168,201,168,0.06);
+}
+.roi-row:last-child { border-bottom: none; }
+.roi-cell { padding: 16px 20px; font-size: 0.85rem; }
+.roi-cell.label { color: rgba(247,244,238,0.5); font-size: 0.78rem; }
+.roi-cell.bad-val { color: var(--rose-light); font-weight: 600; }
+.roi-cell.good-val { color: var(--mint); font-weight: 600; }
+.roi-total {
+  background: rgba(107,158,107,0.1); border-top: 1px solid rgba(107,158,107,0.2);
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 20px;
+}
+.roi-total-label { font-size: 0.85rem; font-weight: 600; color: var(--cream); }
+.roi-total-val {
+  font-family: var(--font-display); font-size: 1.8rem;
+  font-weight: 700; color: var(--sage);
+}
+.roi-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(201,169,110,0.15); border: 1px solid rgba(201,169,110,0.3);
+  border-radius: 100px; padding: 8px 18px; margin-top: 24px;
+  font-size: 0.82rem; font-weight: 600; color: var(--gold);
+}
+
+/* =====================================================
+   TARIFS
+   ===================================================== */
+.pricing { padding: 120px 0; background: var(--cream); }
+.pricing-header { text-align: center; margin-bottom: 64px; }
+.pricing-header .section-sub { margin: 0 auto; }
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+.pricing-card {
+  background: var(--white); border-radius: var(--radius-lg);
+  padding: 36px 28px; border: 1px solid rgba(26,46,26,0.07);
+  transition: var(--transition); position: relative;
+}
+.pricing-card.featured {
+  background: var(--forest); border-color: transparent;
+  transform: scale(1.03);
+  box-shadow: 0 24px 64px rgba(26,46,26,0.35);
+}
+.pricing-card:not(.featured):hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+
+.pricing-badge {
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  background: var(--gold); color: var(--forest);
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; padding: 5px 16px; border-radius: 100px;
+  white-space: nowrap;
+}
+.pricing-plan {
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; margin-bottom: 12px;
+}
+.pricing-card.featured .pricing-plan { color: var(--sage); }
+.pricing-card:not(.featured) .pricing-plan { color: var(--leaf); }
+
+.pricing-price {
+  font-family: var(--font-display); font-size: 2.8rem; font-weight: 700;
+  line-height: 1; margin-bottom: 6px;
+}
+.pricing-card.featured .pricing-price { color: var(--cream); }
+.pricing-period {
+  font-size: 0.8rem; margin-bottom: 24px;
+}
+.pricing-card.featured .pricing-period { color: rgba(247,244,238,0.5); }
+.pricing-card:not(.featured) .pricing-period { color: var(--text-light); }
+
+.pricing-divider {
+  height: 1px; margin-bottom: 24px;
+}
+.pricing-card.featured .pricing-divider { background: rgba(168,201,168,0.15); }
+.pricing-card:not(.featured) .pricing-divider { background: rgba(26,46,26,0.07); }
+
+.pricing-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+.pricing-features li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.875rem; }
+.pricing-features li i { font-size: 0.75rem; margin-top: 3px; flex-shrink: 0; }
+.pricing-card.featured .pricing-features li { color: rgba(247,244,238,0.8); }
+.pricing-card.featured .pricing-features li i { color: var(--sage); }
+.pricing-card:not(.featured) .pricing-features li { color: var(--text-mid); }
+.pricing-card:not(.featured) .pricing-features li i { color: var(--leaf); }
+
+.pricing-cta { width: 100%; justify-content: center; }
+
+/* =====================================================
+   CONTACT / INVESTISSEURS
+   ===================================================== */
+.contact { padding: 120px 0; background: var(--forest); position: relative; overflow: hidden; }
+.contact::before {
+  content: ''; position: absolute; top: -50%; right: -20%;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(107,158,107,0.1) 0%, transparent 65%);
+  pointer-events: none;
+}
+.contact-inner {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  position: relative; z-index: 1;
+}
+.contact-content .section-title { color: var(--cream); }
+.contact-content .section-sub { color: rgba(247,244,238,0.55); }
+
+.contact-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
+.contact-kpi {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(168,201,168,0.1);
+  border-radius: var(--radius); padding: 20px;
+}
+.contact-kpi-val {
+  font-family: var(--font-display); font-size: 1.6rem;
+  font-weight: 700; color: var(--cream); margin-bottom: 4px;
+}
+.contact-kpi-label { font-size: 0.75rem; color: var(--text-light); }
+
+.contact-form {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(168,201,168,0.12);
+  border-radius: var(--radius-lg); padding: 40px;
+}
+.contact-form-title {
+  font-family: var(--font-display); font-size: 1.6rem;
+  font-weight: 600; color: var(--cream); margin-bottom: 8px;
+}
+.contact-form-sub { font-size: 0.85rem; color: rgba(247,244,238,0.5); margin-bottom: 28px; }
+
+.form-group { margin-bottom: 16px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.form-group label {
+  display: block; font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: rgba(247,244,238,0.5); margin-bottom: 8px;
+}
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(168,201,168,0.15);
+  border-radius: var(--radius); padding: 12px 16px;
+  font-family: var(--font-body); font-size: 0.88rem;
+  color: var(--cream); outline: none;
+  transition: border-color var(--transition);
+}
+.form-group input::placeholder, .form-group select::placeholder, .form-group textarea::placeholder {
+  color: rgba(247,244,238,0.25);
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--sage);
+}
+.form-group select { cursor: pointer; }
+.form-group select option { background: var(--forest); color: var(--cream); }
+.form-group textarea { resize: none; height: 90px; }
+
+.form-submit {
+  width: 100%; margin-top: 8px;
+  background: linear-gradient(135deg, var(--sage), var(--mint));
+  color: var(--forest); font-weight: 700;
+  border: none; border-radius: 100px; padding: 15px;
+  font-family: var(--font-body); font-size: 0.9rem;
+  cursor: pointer; transition: var(--transition);
+}
+.form-submit:hover { opacity: 0.9; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(107,158,107,0.3); }
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+.footer {
+  background: var(--forest); border-top: 1px solid rgba(168,201,168,0.1);
+  padding: 60px 0 32px;
+}
+.footer-top {
+  display: grid; grid-template-columns: 2fr 1fr 1fr;
+  gap: 48px; margin-bottom: 48px;
+}
+.footer-brand { }
+.footer-brand-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-display); font-size: 1.4rem;
+  font-weight: 700; color: var(--cream); margin-bottom: 14px;
+}
+.footer-brand-desc { font-size: 0.85rem; color: rgba(247,244,238,0.45); line-height: 1.7; max-width: 280px; }
+.footer-col-title {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--sage); margin-bottom: 20px;
+}
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-links a {
+  font-size: 0.85rem; color: rgba(247,244,238,0.45);
+  transition: color var(--transition);
+}
+.footer-links a:hover { color: var(--cream); }
+.footer-bottom {
+  border-top: 1px solid rgba(168,201,168,0.08);
+  padding-top: 24px; display: flex;
+  justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+}
+.footer-bottom p { font-size: 0.78rem; color: rgba(247,244,238,0.3); }
+.footer-contact { font-size: 0.78rem; color: rgba(247,244,238,0.3); }
+
+/* =====================================================
+   TOAST
+   ===================================================== */
+.toast {
+  position: fixed; bottom: 28px; right: 28px;
+  background: var(--forest-3); border: 1px solid rgba(107,158,107,0.3);
+  border-radius: var(--radius); padding: 14px 20px;
+  display: flex; align-items: center; gap: 12px; z-index: 999;
+  transform: translateY(80px); opacity: 0; transition: var(--transition);
+  font-size: 0.88rem; color: var(--cream); box-shadow: var(--shadow-lg);
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast i { color: var(--sage); }
+
+/* =====================================================
+   REVEAL ANIMATIONS
+   ===================================================== */
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 56px; }
+  .hero-visual { display: none; }
+  .problem-grid { grid-template-columns: 1fr; gap: 56px; }
+  .roi-inner { grid-template-columns: 1fr; gap: 56px; }
+  .contact-inner { grid-template-columns: 1fr; gap: 56px; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .nav-links, .nav-cta { display: none; }
+  .nav-burger { display: block; }
+  .solution-steps { grid-template-columns: 1fr; }
+  .features-grid { grid-template-columns: 1fr 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .pricing-card.featured { transform: scale(1); }
+  .contact-kpis { grid-template-columns: 1fr 1fr; }
+  .footer-top { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .features-grid { grid-template-columns: 1fr; }
+  .hero-stats { flex-direction: column; gap: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ================================================
+     HEADER
+     ================================================ -->
+<header class="header" id="header">
+  <div class="container">
+    <nav class="nav">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-leaf"></div>
+        Kalysa
+      </a>
+      <ul class="nav-links">
+        <li><a href="#probleme">Le problème</a></li>
+        <li><a href="#solution">Solution</a></li>
+        <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+        <li><a href="#tarifs">Tarifs</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="#contact" class="btn btn-outline" style="color:var(--cream);border-color:rgba(247,244,238,0.3);padding:10px 22px;font-size:0.85rem">Investisseurs</a>
+        <a href="#contact" class="btn btn-cream" style="padding:10px 22px;font-size:0.85rem">Demander une démo</a>
+      </div>
+      <button class="nav-burger" onclick="toggleNav()" aria-label="Menu"><i class="fas fa-bars" id="burger-icon"></i></button>
+    </nav>
+  </div>
+  <div class="nav-mobile" id="nav-mobile">
+    <a href="#probleme" onclick="toggleNav()">Le problème</a>
+    <a href="#solution" onclick="toggleNav()">Solution</a>
+    <a href="#fonctionnalites" onclick="toggleNav()">Fonctionnalités</a>
+    <a href="#tarifs" onclick="toggleNav()">Tarifs</a>
+    <a href="#contact" onclick="toggleNav()">Contact</a>
+  </div>
+</header>
+
+<!-- ================================================
+     HERO
+     ================================================ -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-circle-1"></div>
+    <div class="hero-circle-2"></div>
+    <div class="hero-grid-lines"></div>
+  </div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <div class="hero-eyebrow-dot"></div>
+          <span>Plateforme SaaS QVT · Lancement 2025</span>
+        </div>
+        <h1 class="hero-title">
+          Le futur du<br>
+          bien-être<br>
+          <em>en entreprise</em>
+        </h1>
+        <p class="hero-desc">
+          Kalysa relie l'alerte à l'action. La première solution full-stack qui mesure, prédit et résout le mal-être au travail — en moins de 48h.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-cream">
+            <i class="fas fa-play" style="font-size:0.7rem"></i> Demander une démo
+          </a>
+          <a href="#solution" class="btn" style="background:rgba(255,255,255,0.08);color:var(--cream);border:1px solid rgba(255,255,255,0.15)">
+            Découvrir la solution
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num">120 Mds€</div>
+            <div class="hero-stat-label">Coût absentéisme/an</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">1 590%</div>
+            <div class="hero-stat-label">ROI client moyen</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">2,2 Mds€</div>
+            <div class="hero-stat-label">Marché QVT France</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-badge">✦ ROI &lt; 3 semaines</div>
+        <div class="hero-card-main">
+          <div class="hero-card-header">
+            <div class="hero-card-avatar">KH</div>
+            <div>
+              <div class="hero-card-name">Kenza Hamache</div>
+              <div class="hero-card-role">Responsable RH · PME 200 sal.</div>
+            </div>
+          </div>
+          <div class="hero-card-label">Tableau de bord · Temps réel</div>
+          <div class="hero-metrics">
+            <div class="hero-metric">
+              <div class="hero-metric-val up">↓ 23%</div>
+              <div class="hero-metric-label">Absentéisme</div>
+            </div>
+            <div class="hero-metric">
+              <div class="hero-metric-val up">↑ 18%</div>
+              <div class="hero-metric-label">Engagement</div>
+            </div>
+            <div class="hero-metric">
+              <div class="hero-metric-val" style="font-size:1.2rem">92%</div>
+              <div class="hero-metric-label">Taux de réponse</div>
+            </div>
+            <div class="hero-metric">
+              <div class="hero-metric-val" style="color:var(--gold);font-size:1.2rem">4,7/5</div>
+              <div class="hero-metric-label">Satisfaction équipes</div>
+            </div>
+          </div>
+          <div class="hero-alert">
+            <div class="hero-alert-dot"></div>
+            <div class="hero-alert-text">Signal faible détecté · Équipe Marketing</div>
+            <div class="hero-alert-action">Agir →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================
+     PROBLÈME
+     ================================================ -->
+<section class="problem" id="probleme">
+  <div class="container">
+    <div class="problem-grid">
+
+      <div class="reveal">
+        <div class="tag">Le constat</div>
+        <h2 class="section-title">Les entreprises agissent<br><em style="font-style:italic;color:var(--leaf)">trop tard.</em></h2>
+        <p class="section-sub">Bilans annuels, scores de stress illisibles, ateliers gadgets… Les solutions actuelles mesurent sans résoudre.</p>
+
+        <div class="problem-points">
+          <div class="problem-point">
+            <div class="problem-point-num">01</div>
+            <div>
+              <div class="problem-point-title">Décalage temporel</div>
+              <div class="problem-point-text">On analyse l'absentéisme quand le salarié est déjà parti. Gestion de crise permanente et coûteuse.</div>
+            </div>
+          </div>
+          <div class="problem-point">
+            <div class="problem-point-num">02</div>
+            <div>
+              <div class="problem-point-title">Data inutilisable</div>
+              <div class="problem-point-text">Les outils donnent un score de stress (7/10). Les managers ne sont pas psychologues — ils ne savent pas quoi faire.</div>
+            </div>
+          </div>
+          <div class="problem-point">
+            <div class="problem-point-num">03</div>
+            <div>
+              <div class="problem-point-title">Charge logistique RH</div>
+              <div class="problem-point-text">Sourcer des prestataires QVT prend un temps que les RH n'ont plus. Actions déconnectées des vraies causes.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="problem-stats reveal">
+        <div class="problem-stat-card">
+          <div class="problem-stat-icon"><i class="fas fa-euro-sign"></i></div>
+          <div>
+            <div class="problem-stat-num">120 Mds€</div>
+            <div class="problem-stat-desc">L'absentéisme coûte chaque année aux entreprises françaises</div>
+          </div>
+        </div>
+        <div class="problem-stat-card">
+          <div class="problem-stat-icon"><i class="fas fa-user-times"></i></div>
+          <div>
+            <div class="problem-stat-num">14 840€</div>
+            <div class="problem-stat-desc">Coût moyen du désengagement par salarié et par an en France</div>
+          </div>
+        </div>
+        <div class="problem-stat-card">
+          <div class="problem-stat-icon"><i class="fas fa-brain"></i></div>
+          <div>
+            <div class="problem-stat-num">48%</div>
+            <div class="problem-stat-desc">Des salariés français en détresse psychologique en 2025</div>
+          </div>
+        </div>
+        <div class="problem-stat-card">
+          <div class="problem-stat-icon"><i class="fas fa-chart-line"></i></div>
+          <div>
+            <div class="problem-stat-num">+11 jours</div>
+            <div class="problem-stat-desc">D'absence supplémentaires par salarié sur les 10 dernières années</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================================================
+     SOLUTION
+     ================================================ -->
+<section class="solution" id="solution">
+  <div class="container">
+    <div class="solution-header reveal">
+      <div class="tag tag-light">Notre approche</div>
+      <h2 class="section-title">Mesurer. Alerter. <em style="font-style:italic;color:var(--mint)">Agir.</em></h2>
+      <p class="section-sub">Kalysa est la première solution à relier l'alerte à l'action. Ne plus seulement constater — anticiper et intervenir.</p>
+    </div>
+
+    <div class="solution-steps">
+      <div class="solution-step reveal">
+        <div class="solution-step-num">01</div>
+        <div class="solution-step-icon"><i class="fas fa-brain"></i></div>
+        <div class="solution-step-title">Mesurer</div>
+        <div class="solution-step-desc">Smart Data — collecte continue et anonymisée du bien-être réel de vos équipes.</div>
+        <ul class="solution-step-items">
+          <li>Micro-sondages anonymisés 30s (taux réponse &gt;90%)</li>
+          <li>Chatbot IA NLP 24/7 — analyse de sentiment</li>
+          <li>Algorithme prédictif sur 6 axes INRS</li>
+        </ul>
+      </div>
+      <div class="solution-step reveal">
+        <div class="solution-step-num">02</div>
+        <div class="solution-step-icon"><i class="fas fa-bell"></i></div>
+        <div class="solution-step-title">Alerter</div>
+        <div class="solution-step-desc">Intelligence Prédictive — détectez les signaux faibles avant qu'ils deviennent des crises.</div>
+        <ul class="solution-step-items">
+          <li>Dashboard RH temps réel avec indicateurs de risque</li>
+          <li>Alertes automatiques dès qu'un seuil critique est atteint</li>
+          <li>Cartographie des équipes à risque par département</li>
+        </ul>
+      </div>
+      <div class="solution-step reveal">
+        <div class="solution-step-num">03</div>
+        <div class="solution-step-icon"><i class="fas fa-store"></i></div>
+        <div class="solution-step-title">Agir</div>
+        <div class="solution-step-desc">Playbooks &amp; Marketplace — de l'alerte à l'intervention certifiée en 2 clics.</div>
+        <ul class="solution-step-items">
+          <li>Playbooks ANACT/INRS — protocoles prêts à l'emploi</li>
+          <li>Marketplace : psys, coachs, ergonomes réservables en 2 clics</li>
+          <li>Mise à jour automatique du DUERP (conformité légale)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================
+     FONCTIONNALITÉS
+     ================================================ -->
+<section class="features" id="fonctionnalites">
+  <div class="container">
+    <div class="reveal">
+      <div class="tag">Produit</div>
+      <h2 class="section-title">3 espaces. 1 seul outil.</h2>
+      <p class="section-sub">RH, Managers et Salariés disposent chacun d'un espace dédié, pensé pour leurs besoins spécifiques.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-card-icon"><i class="fas fa-chart-bar"></i></div>
+        <div class="feature-card-title">Dashboard RH Temps Réel</div>
+        <div class="feature-card-desc">Indicateurs de risque par équipe, taux d'engagement, alertes — tout en un coup d'œil pour piloter par la donnée.</div>
+        <span class="feature-tag">Pour les RH</span>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-card-icon"><i class="fas fa-bolt"></i></div>
+        <div class="feature-card-title">Micro-sondages Flash IA</div>
+        <div class="feature-card-desc">Questionnaires 30 secondes anonymisés. NLP analyse le sentiment en temps réel. Taux de réponse supérieur à 90%.</div>
+        <span class="feature-tag">IA & NLP</span>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-card-icon"><i class="fas fa-book-open"></i></div>
+        <div class="feature-card-title">Playbooks Managériaux</div>
+        <div class="feature-card-desc">Protocoles ANACT/INRS prêts à l'emploi. Aide à la décision automatisée pour les managers en situation de crise.</div>
+        <span class="feature-tag">Pour les managers</span>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-card-icon"><i class="fas fa-user-md"></i></div>
+        <div class="feature-card-title">Marketplace Experts</div>
+        <div class="feature-card-desc">Psys, coachs, ergonomes certifiés réservables en 2 clics. Gestion des paiements RH intégrée.</div>
+        <span class="feature-tag">Marketplace</span>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-card-icon"><i class="fas fa-file-shield"></i></div>
+        <div class="feature-card-title">DUERP Automatisé</div>
+        <div class="feature-card-desc">Génération du Document Unique avec données RPS en temps réel. Conformité Art. L4121-1 garantie.</div>
+        <span class="feature-tag">Conformité légale</span>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-card-icon"><i class="fas fa-mobile-alt"></i></div>
+        <div class="feature-card-title">App Mobile Salarié</div>
+        <div class="feature-card-desc">Espace sécurisé et confidentiel pour s'exprimer, accéder au bien-être et dialoguer avec le chatbot 24/7.</div>
+        <span class="feature-tag">Pour les salariés</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================
+     ROI
+     ================================================ -->
+<section class="roi" id="roi">
+  <div class="container">
+    <div class="roi-inner">
+      <div class="roi-content reveal">
+        <div class="tag tag-light">Retour sur investissement</div>
+        <h2 class="section-title">1 590% de ROI.</h2>
+        <p class="section-sub">Pour une PME de 200 salariés, Kalysa génère un gain net annuel de 365 000€ pour un investissement de 21 600€.</p>
+        <div class="roi-badge">
+          <i class="fas fa-clock"></i>
+          Payback en moins de 3 semaines
+        </div>
+        <div style="margin-top:24px;font-size:0.78rem;color:rgba(247,244,238,0.35)">
+          Sources : Ayming 2025 · Empreinte Humaine 2025 · Tarif Kalysa PLUS (9€/mois/sal.)
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="roi-table">
+          <div class="roi-table-header">
+            <div class="roi-table-header-cell bad">Sans Kalysa</div>
+            <div class="roi-table-header-cell good">Avec Kalysa</div>
+          </div>
+          <div class="roi-table-divider"></div>
+          <div class="roi-row">
+            <div class="roi-cell label">Désengagement</div>
+            <div class="roi-cell label">Économie désengagement</div>
+          </div>
+          <div class="roi-row">
+            <div class="roi-cell bad-val">2 042 000€</div>
+            <div class="roi-cell good-val">— 306 300€</div>
+          </div>
+          <div class="roi-row">
+            <div class="roi-cell label">Absentéisme</div>
+            <div class="roi-cell label">Économie absentéisme</div>
+          </div>
+          <div class="roi-row">
+            <div class="roi-cell bad-val">401 200€</div>
+            <div class="roi-cell good-val">— 80 240€</div>
+          </div>
+          <div class="roi-row">
+            <div class="roi-cell label">Coût Kalysa PLUS</div>
+            <div class="roi-cell label">Gain net annuel</div>
+          </div>
+          <div class="roi-row">
+            <div class="roi-cell" style="color:rgba(247,244,238,0.4)">21 600€/an</div>
+            <div class="roi-cell good-val">365 000€</div>
+          </div>
+          <div class="roi-total">
+            <div class="roi-total-label">ROI moyen client</div>
+            <div class="roi-total-val">1 590%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================
+     TARIFS
+     ================================================ -->
+<section class="pricing" id="tarifs">
+  <div class="container">
+    <div class="pricing-header reveal">
+      <div class="tag">Tarification</div>
+      <h2 class="section-title">Simple, prévisible,<br>scalable.</h2>
+      <p class="section-sub">Facturation mensuelle par collaborateur. Votre MRR croît automatiquement à chaque recrutement client.</p>
+    </div>
+    <div class="pricing-grid">
+
+      <!-- STARTER -->
+      <div class="pricing-card reveal">
+        <div class="pricing-plan">Starter</div>
+        <div class="pricing-price">8€</div>
+        <div class="pricing-period">par salarié / mois · PME 50–250 sal.</div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li><i class="fas fa-check"></i> Diagnostic & sondages flash IA</li>
+          <li><i class="fas fa-check"></i> Dashboard basique</li>
+          <li><i class="fas fa-check"></i> Chatbot salarié 24/7</li>
+          <li><i class="fas fa-check"></i> Rapports mensuels</li>
+          <li><i class="fas fa-check" style="color:#ccc"></i> <span style="opacity:0.4">Marketplace experts</span></li>
+          <li><i class="fas fa-check" style="color:#ccc"></i> <span style="opacity:0.4">DUERP automatisé</span></li>
+        </ul>
+        <a href="#contact" class="btn btn-outline pricing-cta">Démarrer</a>
+      </div>
+
+      <!-- PLUS (featured) -->
+      <div class="pricing-card featured reveal">
+        <div class="pricing-badge">✦ Recommandé</div>
+        <div class="pricing-plan">Plus</div>
+        <div class="pricing-price">9€</div>
+        <div class="pricing-period">par salarié / mois · PME 50–250 sal.</div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li><i class="fas fa-check"></i> Dashboard IA + Playbooks RH</li>
+          <li><i class="fas fa-check"></i> Alertes prédictives temps réel</li>
+          <li><i class="fas fa-check"></i> Cartographie risques par équipe</li>
+          <li><i class="fas fa-check"></i> Marketplace experts intégrée</li>
+          <li><i class="fas fa-check"></i> Reporting CODIR trimestriel</li>
+          <li><i class="fas fa-check"></i> Support Account Manager dédié</li>
+        </ul>
+        <a href="#contact" class="btn btn-cream pricing-cta">Démarrer</a>
+      </div>
+
+      <!-- PRO -->
+      <div class="pricing-card reveal">
+        <div class="pricing-plan">Pro</div>
+        <div class="pricing-price">9,90€</div>
+        <div class="pricing-period">par salarié / mois · PME 50–250 sal.</div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li><i class="fas fa-check"></i> Tout le plan Plus</li>
+          <li><i class="fas fa-check"></i> Full API + intégrations SIRH</li>
+          <li><i class="fas fa-check"></i> DUERP automatisé complet</li>
+          <li><i class="fas fa-check"></i> Setup DUERP inclus (1 500€)</li>
+          <li><i class="fas fa-check"></i> Conformité Art. L4121-1</li>
+          <li><i class="fas fa-check"></i> Accès early features</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline pricing-cta">Démarrer</a>
+      </div>
+
+    </div>
+    <p style="text-align:center;margin-top:32px;font-size:0.8rem;color:var(--text-light)">
+      Tarifs dégressifs pour les entreprises 250–500 sal. et 500+ sal. · Contactez-nous pour un devis personnalisé.
+    </p>
+  </div>
+</section>
+
+<!-- ================================================
+     CONTACT / INVESTISSEURS
+     ================================================ -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="contact-content reveal">
+        <div class="tag tag-light">Investisseurs & Démos</div>
+        <h2 class="section-title">Rejoignez<br>l'aventure<br><em style="font-style:italic;color:var(--mint)">Kalysa.</em></h2>
+        <p class="section-sub">Nous cherchons des partenaires qui croient que le bien-être est un levier de performance. La fenêtre d'opportunité se referme dans 18 mois.</p>
+
+        <div class="contact-kpis">
+          <div class="contact-kpi">
+            <div class="contact-kpi-val">50 k€</div>
+            <div class="contact-kpi-label">CA An 1 ciblé</div>
+          </div>
+          <div class="contact-kpi">
+            <div class="contact-kpi-val">532 k€</div>
+            <div class="contact-kpi-label">CA An 3 projeté</div>
+          </div>
+          <div class="contact-kpi">
+            <div class="contact-kpi-val">300 k€</div>
+            <div class="contact-kpi-label">Levée VC An 3</div>
+          </div>
+          <div class="contact-kpi">
+            <div class="contact-kpi-val">Année 2</div>
+            <div class="contact-kpi-label">Rentabilité atteinte</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form reveal">
+        <div class="contact-form-title">Prenons contact</div>
+        <div class="contact-form-sub">Démo produit, investissement, partenariat — répondons à votre besoin.</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Prénom</label>
+            <input type="text" placeholder="Sophie" id="f-prenom"/>
+          </div>
+          <div class="form-group">
+            <label>Nom</label>
+            <input type="text" placeholder="Dupont" id="f-nom"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email professionnel</label>
+          <input type="email" placeholder="s.dupont@entreprise.fr" id="f-email"/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Entreprise</label>
+            <input type="text" placeholder="Ma PME" id="f-company"/>
+          </div>
+          <div class="form-group">
+            <label>Effectif</label>
+            <select id="f-size">
+              <option value="">Choisir…</option>
+              <option>0–50 salariés</option>
+              <option>50–250 salariés</option>
+              <option>250–500 salariés</option>
+              <option>500+ salariés</option>
+              <option>Investisseur / VC</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Je souhaite découvrir Kalysa pour mon équipe de 120 personnes…" id="f-msg"></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm()">
+          Envoyer ma demande <i class="fas fa-arrow-right" style="margin-left:8px;font-size:0.8rem"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================
+     FOOTER
+     ================================================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-brand-logo">
+          <div class="nav-logo-leaf" style="width:28px;height:28px"></div>
+          Kalysa
+        </div>
+        <p class="footer-brand-desc">Le futur du bien-être en entreprise. Plateforme SaaS QVT full-stack — mesurer, alerter, agir.</p>
+        <div style="margin-top:20px;font-size:0.8rem;color:rgba(247,244,238,0.3)">
+          Euridis Business School · BTS Commerce Vente Négociation
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="#probleme">Le problème</a></li>
+          <li><a href="#solution">Notre solution</a></li>
+          <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+          <li><a href="#tarifs">Tarifs</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="mailto:Kalysa@gmail.com">Kalysa@gmail.com</a></li>
+          <li><a href="tel:0143262648">01 43 26 26 48</a></li>
+          <li><a href="#contact">Demander une démo</a></li>
+          <li><a href="#contact">Investisseurs</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Kalysa — Tous droits réservés</p>
+      <div class="footer-contact">
+        Portée par D'Alexis L. · Hamache K. · Massenat A. · Mendy A.
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <i class="fas fa-check-circle"></i>
+  <span id="toast-msg">Demande envoyée ! Nous vous répondons sous 24h.</span>
+</div>
+
+<!-- ================================================
+     JAVASCRIPT
+     ================================================ -->
+<script>
+/* Header scroll */
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+/* Mobile nav */
+function toggleNav() {
+  const nav = document.getElementById('nav-mobile');
+  const icon = document.getElementById('burger-icon');
+  const open = nav.classList.toggle('open');
+  icon.className = open ? 'fas fa-times' : 'fas fa-bars';
+}
+
+/* Reveal on scroll */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* Toast */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 4000);
+}
+
+/* Form submit */
+function submitForm() {
+  const email = document.getElementById('f-email').value;
+  const prenom = document.getElementById('f-prenom').value;
+  if (!email || !email.includes('@')) {
+    showToast('Veuillez entrer un email valide.');
+    return;
+  }
+  showToast(prenom ? `Merci ${prenom} ! Nous vous répondons sous 24h.` : 'Demande envoyée ! Nous vous répondons sous 24h.');
+  ['f-prenom','f-nom','f-email','f-company','f-msg'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+}
+</script>
+</body>
+</html>
